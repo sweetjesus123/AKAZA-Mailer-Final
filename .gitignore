@@ -1,0 +1,4 @@
+node_modules/
+.env
+data/sends.csv
+data/recipients.csv

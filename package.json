@@ -1,0 +1,20 @@
+{
+  "name": "akaza-mailer",
+  "description": "Custom high-priority mailer built by ABOKI ZUMA for AKAZA",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "send": "node index.js"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "handlebars": "^4.7.8",
+    "nodemailer": "^6.9.14",
+    "puppeteer": "^23.0.0"
+  },
+  "allowScripts": {
+    "puppeteer@23.11.1": true
+  }
+}
