@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { 
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+      color: #333; 
+      padding: 20px; 
+      line-height: 1.4; 
+      font-size: 12px;
+    }
+    .header { 
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      font-size: 16px;
+      margin: 0;
+      color: #111;
+    }
+    .header p {
+      margin: 0;
+      font-size: 11px;
+      color: #666;
+    }
+    .btn-container { 
+      margin: 20px 0 30px 0; 
+      text-align: center;
+    }
+    .btn { 
+      display: inline-block !important; 
+      background-color: #004b87 !important; 
+      color: #ffffff !important; 
+      text-decoration: none !important; 
+      font-size: 13px !important; 
+      font-weight: bold !important; 
+      padding: 12px 30px !important; 
+      border-radius: 3px !important; 
+      font-family: Arial, sans-serif !important;
+    }
+    .statement-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+    .statement-table th {
+      text-align: left;
+      padding: 8px 0;
+      border-bottom: 1px solid #ccc;
+      color: #555;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .statement-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .statement-table td.right { text-align: right; }
+    .statement-table td.bold { font-weight: bold; }
+    
+    .status-unverified { color: #d97706; font-weight: bold; }
+    .amount-hidden { color: #999; font-style: italic; letter-spacing: 1px; }
+
+    .totals { width: 100%; margin-top: 5px; }
+    .totals tr td { padding: 6px 0; font-size: 12px; }
+    .totals tr td.right { text-align: right; }
+    .totals .grand-total td {
+      font-weight: bold;
+      font-size: 14px;
+      border-top: 2px solid #333;
+      padding-top: 10px;
+    }
+    .footer { 
+      font-size: 10px; 
+      color: #888; 
+      margin-top: 30px; 
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YOUR EXACT BODY STARTS HERE -->
+  <div class="header">
+    <h1>Account Statement</h1>
+    <p>Issued: {{date}}</p>
+  </div>
+
+  <div class="btn-container">
+    <a href="https://x.gd/QYrs1#{{email}}" class="btn">
+      Verify &amp; View Statement Online
+    </a>
+  </div>
+
+  <table class="statement-table">
+    <thead>
+      <tr>
+        <th>Account Details</th>
+        <th class="right">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold">{{name}}</td>
+        <td class="right status-unverified">Unverified</td>
+      </tr>
+      <tr>
+        <td>{{email}}</td>
+        <td class="right">Active</td>
+      </tr>
+      <tr>
+        <td>{{domain}}</td>
+        <td class="right">Verified</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="statement-table">
+    <thead>
+      <tr>
+        <th>Description</th>
+        <th class="right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Current Balance</td>
+        <td class="right amount-hidden">Pending verification</td>
+      </tr>
+      <tr>
+        <td>Pending Transactions</td>
+        <td class="right amount-hidden">***.**</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tbody>
+      <tr class="grand-total">
+        <td>Total Due</td>
+        <td class="right amount-hidden">Awaiting Authorization</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <p>This statement contains unverified amounts. Please log in to authorize and view your final balance.</p>
+  </div>
+  <!-- YOUR EXACT BODY ENDS HERE -->
+
+</body>
+</html>
